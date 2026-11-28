@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, options, ... }:
 {
   programs.nushell = {
     enable = true;
@@ -10,6 +10,8 @@
         vi_normal = "block";
       };
     };
+  } // lib.optionalAttrs (options.programs.nushell ? loadSessionVariables) {
+    # Option only exists in newer home-manager (laptop/unstable), not 26.05 (steambox).
     loadSessionVariables = true;
   };
 
