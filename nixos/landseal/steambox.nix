@@ -61,6 +61,13 @@
     networkmanager.enable = true;
   };
 
+  # Announce nixos-steambox.local on the LAN (mDNS). The resolver side
+  # (services.avahi.enable + nssmdns4) is shared, in programs/programs.nix.
+  services.avahi.publish = {
+    enable = true;
+    addresses = true;
+  };
+
   # Hibernation settings
   systemd.sleep = {
     settings.Sleep = {
