@@ -2,7 +2,8 @@
 { ... }:
 {
   # Substituter/key for the claude-code flake build. The package itself is
-  # installed via home-manager (home-manager/programs/claude-code.nix).
+  # installed via home-manager (home-manager/programs/claude-code.nix) and
+  # also run by the Remote Control server (claude/server.nix).
   nix.settings = {
     extra-substituters = [ "https://claude-code.cachix.org" ];
     extra-trusted-public-keys = [

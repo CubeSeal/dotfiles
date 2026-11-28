@@ -18,7 +18,7 @@
       # Android adb ccomputer settings
       ./android.nix
       # Caches
-      ./cache/claude.nix
+      ./claude/cache.nix
     ];
 
   # Bootloader.

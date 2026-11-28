@@ -74,6 +74,9 @@ Two parallel `programs/` trees — don't confuse them:
 - `nixos/landseal/programs/` — **system-level** (`programs.nix`, `fonts.nix`, `steam.nix`, ...)
 - `nixos/landseal/home-manager/programs/` — **user-level** (`zsh.nix`, `git.nix`, `jj.nix`, `claude-code.nix`, ...)
 
+OS-level Claude Code lives in `nixos/landseal/claude/`: `cache.nix` (cachix substituter)
+and `server.nix` (Remote Control user service + linger; imports `cache.nix`).
+
 ### How raw dotfiles connect to Nix
 
 `home-manager/landseal.nix` defines `dots = ../../..` (the repo root) and maps
@@ -103,5 +106,6 @@ with explicit `(import ./programs/git.nix { ... })` so the identity is set in on
 - `hosts/*-hardware-configuration.nix` are the original hardware scans — never edit them.
 - Wifi via `nmtui`/`nmcli`; Bluetooth via `overskride`. These are intentionally not declarative.
 - `claude-code` is installed via the `claude-code` flake input (user-level in
-  `home-manager/programs/claude-code.nix`); `cache/claude.nix` adds its cachix
-  substituter. Keep these in sync if the install method changes.
+  `home-manager/programs/claude-code.nix`); `claude/cache.nix` adds its cachix
+  substituter, and `claude/server.nix` runs the same package as a Remote Control
+  service. Keep these in sync if the install method changes.

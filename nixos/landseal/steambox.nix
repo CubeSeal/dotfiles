@@ -18,6 +18,8 @@
       ./dm/sddm.nix
       # Audio/Pipewire settings
       ./audio.nix
+      # Claude Code Remote Control server (+ claude-code cachix)
+      ./claude/server.nix
     ];
 
   # Bootloader:
