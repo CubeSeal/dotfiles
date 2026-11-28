@@ -33,6 +33,9 @@ in
       # Server mode exits after ~10 min without network; bring it back.
       Restart = "always";
       RestartSec = 30;
+      # Server mode redraws its status screen ~1/s; with no TTY each redraw
+      # lands in the journal. Drop stdout, keep stderr (errors) in the journal.
+      StandardOutput = "null";
     };
   };
 }
