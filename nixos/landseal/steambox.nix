@@ -20,8 +20,8 @@
       ./audio.nix
       # Antigravity Remote Control server (agy)
       ./ai/antigravity/server.nix
-      # Unwired: Claude Code Remote Control server (+ claude-code cachix)
-      # ./ai/claude/server.nix
+      # Claude Code Remote Control server (+ claude-code cachix), kept for now
+      ./ai/claude/server.nix
     ];
 
   # Bootloader:
