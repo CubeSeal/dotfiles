@@ -4,7 +4,14 @@
 
   inputs = {
     # Generic Inputs
+    # Unwired (ai/claude/); kept so those modules still evaluate if re-imported.
     claude-code.url = "github:sadjow/claude-code-nix";
+    # Google's Antigravity CLI (agy), for ai/antigravity/. Only steambox uses it,
+    # and the flake's own nixpkgs is 26.05, so it follows steambox's.
+    antigravity-cli = {
+      url = "github:danielbodart/antigravity-cli";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
     # Touchscreen gesture patches for niri (wm/tablet.nix). Source only, so it
     # has no nixpkgs input to pin and needs no *-stable variant; steambox never

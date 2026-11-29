@@ -18,8 +18,10 @@
       ./dm/sddm.nix
       # Audio/Pipewire settings
       ./audio.nix
-      # Claude Code Remote Control server (+ claude-code cachix)
-      ./claude/server.nix
+      # Antigravity Remote Control server (agy)
+      ./ai/antigravity/server.nix
+      # Unwired: Claude Code Remote Control server (+ claude-code cachix)
+      # ./ai/claude/server.nix
     ];
 
   # Bootloader:

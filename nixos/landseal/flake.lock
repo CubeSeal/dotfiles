@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "antigravity-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-stable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795923913,
+        "narHash": "sha256-5tT1yUQ4xz7VT/7BLjpAsfb9lk5YpNqrv2AvfY84GOg=",
+        "owner": "danielbodart",
+        "repo": "antigravity-cli",
+        "rev": "275008492f82e05e19029510805e499cd684049d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "danielbodart",
+        "repo": "antigravity-cli",
+        "type": "github"
+      }
+    },
     "claude-code": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -226,6 +246,7 @@
     },
     "root": {
       "inputs": {
+        "antigravity-cli": "antigravity-cli",
         "claude-code": "claude-code",
         "firefox-addons": "firefox-addons",
         "firefox-addons-stable": "firefox-addons-stable",

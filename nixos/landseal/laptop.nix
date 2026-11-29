@@ -17,8 +17,8 @@
       ./audio.nix
       # Android adb ccomputer settings
       ./android.nix
-      # Caches
-      ./claude/cache.nix
+      # Unwired: claude-code cachix
+      # ./ai/claude/cache.nix
     ];
 
   # Bootloader.
