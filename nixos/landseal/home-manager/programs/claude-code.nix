@@ -13,7 +13,9 @@
       permissions = {
         allow = [ "Bash(git diff:*)" ];
         # ask = [ "Bash(git push:*)" ];
-        # deny = [ "Read(./.env)" "Read(./secrets/**)" ];
+        # A line-number sed edit that misses still succeeds and ships the slip; use the Edit tool,
+        # whose exact-text match fails loudly.
+        deny = [ "Bash(sed)" "Bash(sed *)" "Bash(xargs *sed *)" ];
       };
     };
   };
