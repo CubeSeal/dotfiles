@@ -6,8 +6,9 @@
     # Generic Inputs
     # Unwired (ai/claude/); kept so those modules still evaluate if re-imported.
     claude-code.url = "github:sadjow/claude-code-nix";
-    # Google's Antigravity CLI (agy), for ai/antigravity/. Only steambox uses it,
-    # and the flake's own nixpkgs is 26.05, so it follows steambox's.
+    # Google's Antigravity CLI (agy), for home-manager/programs/antigravity-cli.nix
+    # and ai/antigravity/server.nix. Upstream's own nixpkgs is 26.05 and it only
+    # patches a prebuilt binary, so following nixpkgs-stable works on both hosts.
     antigravity-cli = {
       url = "github:danielbodart/antigravity-cli";
       inputs.nixpkgs.follows = "nixpkgs-stable";

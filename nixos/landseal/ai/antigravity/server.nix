@@ -14,10 +14,13 @@
 #     under ~/.config/systemd/user. If one was, `agy remote-control stop`.
 { pkgs, lib, inputs, ... }:
 let
+  # Same package as home-manager/programs/antigravity-cli.nix -- keep in sync.
   agy = inputs.antigravity-cli.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  # On PATH for the sign-in above and for interactive use on this host.
+  # Kept here even though home-manager/programs/antigravity-cli.nix also
+  # installs it: keeps this module self-contained (for the one-time sign-in
+  # and service PATH), and buildEnv deduplicates the identical store path.
   users.users.landseal.packages = [ agy ];
 
   # Start landseal's systemd user manager at boot (and keep it after logout),

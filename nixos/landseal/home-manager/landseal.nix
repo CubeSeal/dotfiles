@@ -66,6 +66,7 @@ in
     (import ./programs/zsh.nix {dotfile=dotfile;})
     (import ./programs/git.nix {gitUser=gitUser; gitEmail=gitEmail;})
     (import ./programs/jj.nix {gitUser=gitUser; gitEmail=gitEmail;})
+    ./programs/antigravity-cli.nix
     # Unwired: the claude CLI and ~/.claude/settings.json (see ai/claude/).
     # ./programs/claude-code.nix
     ./programs/quickshell.nix
