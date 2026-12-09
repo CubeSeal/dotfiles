@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## What this is
 
@@ -72,10 +72,11 @@ Module layering, top down:
 
 Two parallel `programs/` trees — don't confuse them:
 - `nixos/landseal/programs/` — **system-level** (`programs.nix`, `fonts.nix`, `steam.nix`, ...)
-- `nixos/landseal/home-manager/programs/` — **user-level** (`zsh.nix`, `git.nix`, `jj.nix`, `claude-code.nix`, ...)
+- `nixos/landseal/home-manager/programs/` — **user-level** (`zsh.nix`, `git.nix`, `jj.nix`, `antigravity-cli.nix`, ...)
 
-OS-level Claude Code lives in `nixos/landseal/claude/`: `cache.nix` (cachix substituter)
-and `server.nix` (Remote Control user service + linger; imports `cache.nix`).
+OS-level AI Remote Control services live in `nixos/landseal/ai/`:
+- `ai/antigravity/server.nix` — Antigravity Remote Control user service (`agy-rc`) + linger.
+- `ai/claude/` — `cache.nix` (cachix substituter) and `server.nix` (Claude Code Remote Control user service + linger; imports `cache.nix`), kept on `steambox` for now.
 
 ### How raw dotfiles connect to Nix
 
@@ -105,7 +106,8 @@ with explicit `(import ./programs/git.nix { ... })` so the identity is set in on
   they agree — leave the explicit per-host declaration in place.
 - `hosts/*-hardware-configuration.nix` are the original hardware scans — never edit them.
 - Wifi via `nmtui`/`nmcli`; Bluetooth via `overskride`. These are intentionally not declarative.
-- `claude-code` is installed via the `claude-code` flake input (user-level in
-  `home-manager/programs/claude-code.nix`); `claude/cache.nix` adds its cachix
-  substituter, and `claude/server.nix` runs the same package as a Remote Control
-  service. Keep these in sync if the install method changes.
+- `antigravity-cli` (`agy`) is installed via the `antigravity-cli` flake input (user-level in
+  `home-manager/programs/antigravity-cli.nix`); `ai/antigravity/server.nix` runs the same
+  package as a Remote Control service on `steambox`. Keep these in sync if the install method
+  changes. `claude-code` follows the same pattern (`ai/claude/{cache,server}.nix`, with
+  `home-manager/programs/claude-code.nix` currently unwired).
